@@ -115,7 +115,7 @@ static PyObject * LPX_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
 static int LPX_init(LPXObject *self, PyObject *args, PyObject *kwds)
 {
 	char *mps_n=NULL, *freemps_n=NULL, *cpxlp_n=NULL, *glp_n=NULL;
-	char *model[] = {NULL,NULL,NULL};
+	const char *model[] = {NULL,NULL,NULL};
 	PyObject *model_obj = NULL, *so = NULL;
 	static char *kwlist[] = {"gmp","mps","freemps","cpxlp", "glp", NULL};
 	Py_ssize_t numargs = 0, model_size = 0;
@@ -599,25 +599,25 @@ static PyObject* LPX_solver_integer(LPXObject *self, PyObject *args,
 		"cov_cuts", 	// int
 		"clq_cuts",		// int
 		"tol_int",		// double
-		"tol_obj", 		// double 
+		"tol_obj", 		// double
 		"mip_gap", 		// double
 		"tm_lim",  		// int
 		"out_frq", 		// int
 		"out_dly", 		// int
-		"callback", 	// void 
+		"callback", 	// void
 		//"cb_info", "cb_size",
 		"presolve", 	// int
 		"binarize", 	// int
 		NULL};
-	if (!PyArg_ParseTupleAndKeywords(args, keywds, 
+	if (!PyArg_ParseTupleAndKeywords(args, keywds,
 #if GLP_MAJOR_VERSION >=4 && GLP_MINOR_VERSION >= 57
 	"|iiiiiiiiiiiidddiiiOii",
 #else
 	"|iiiiiiiiiiidddiiiOii",
 #endif
 			kwlist,
-			&cp.msg_lev, 
-			&cp.br_tech, 
+			&cp.msg_lev,
+			&cp.br_tech,
 			&cp.bt_tech,
 			&cp.pp_tech,
 #if GLP_MAJOR_VERSION >= 4 && GLP_MINOR_VERSION >= 57
@@ -630,19 +630,19 @@ static PyObject* LPX_solver_integer(LPXObject *self, PyObject *args,
 			&cp.mir_cuts,
 			&cp.cov_cuts,
 			&cp.clq_cuts,
-			&cp.tol_int, 
-			&cp.tol_obj, 
+			&cp.tol_int,
+			&cp.tol_obj,
 			&cp.mip_gap,
 			&cp.tm_lim,
-			&cp.out_frq, 
-			&cp.out_dly, 
+			&cp.out_frq,
+			&cp.out_dly,
 			&callback,
 			&cp.presolve,
 			&cp.binarize)) {
 		return NULL;
 	}
 
-	// Convert on/off parameters. 
+	// Convert on/off parameters.
 #if GLP_MAJOR_VERSION >= 4 && GLP_MINOR_VERSION >= 57
 	cp.sr_heur = cp.sr_heur ? GLP_ON : GLP_OFF;
 #endif
@@ -815,7 +815,7 @@ PyObject* convert_and_zip(LPXObject *self, const int len, const int ind[], const
 	m = glp_get_num_rows(LP);
 	n = glp_get_num_cols(LP);
 	for (int i = 1; i <= len; i++) {
-		BarObject *bar;
+		BarObject *bar = NULL;
 		if (1 <= ind[i] && ind[i] <= m) {
 			bar = Bar_New((BarColObject *) self->rows, ind[i] - 1);
 		} else if (m+1 <= ind[i] && ind[i] <= m+n) {
@@ -829,14 +829,13 @@ PyObject* convert_and_zip(LPXObject *self, const int len, const int ind[], const
 }
 
 static PyObject* LPX_transform_row(LPXObject *self, PyObject *arg) {
-	int k, len, m, n;
+	int len, n;
 	PyObject *iterator, *retval;
 
 	if ((iterator = PyObject_GetIter(arg)) == NULL) {
 		return NULL;
 	}
 
-	m = glp_get_num_rows(LP);
 	n = glp_get_num_cols(LP);
 
 	BarObject **vars = (BarObject**)calloc(n + 1, sizeof(BarObject*));
@@ -875,7 +874,7 @@ static PyObject* LPX_transform_row(LPXObject *self, PyObject *arg) {
 }
 
 static PyObject* LPX_transform_col(LPXObject *self, PyObject *arg) {
-	int k, len, i, m, n;
+	int len, m;
 	PyObject *iterator, *retval;
 
 	if ((iterator = PyObject_GetIter(arg)) == NULL) {
@@ -883,7 +882,6 @@ static PyObject* LPX_transform_col(LPXObject *self, PyObject *arg) {
 	}
 
 	m = glp_get_num_rows(LP);
-	n = glp_get_num_cols(LP);
 
 	BarObject **vars = (BarObject**)calloc(m + 1, sizeof(BarObject*));
 	int *ind = (int*)calloc(m + 1, sizeof(int));
@@ -1103,7 +1101,7 @@ static PyObject* LPX_getname(LPXObject *self, void *closure)
 
 static int LPX_setname(LPXObject *self, PyObject *value, void *closure)
 {
-	char *name;
+	const char *name;
 	if (value == NULL || value == Py_None) {
 		glp_set_prob_name(LP, NULL);
 		return 0;
@@ -1326,9 +1324,11 @@ PyDoc_STRVAR(cols_doc,
 "Column collection. See the help on class BarCollection."
 );
 
+#ifdef USEPARAMS
 PyDoc_STRVAR(params_doc,
 "Control parameter collection. See the help on class Params."
 );
+#endif
 
 static PyMemberDef LPX_members[] = {
 	{"rows", T_OBJECT_EX, offsetof(LPXObject, rows), READONLY, rows_doc},

@@ -191,12 +191,12 @@ static PyObject* Obj_subscript(ObjObject *self, PyObject *item) {
     }
     return sublist;
   }
-  
+
   if (Py_None == item) {
     // They input none. Bastards!
     return PyFloat_FromDouble(glp_get_obj_coef(LP,0));
   }
-  
+
   if (BarCol_Index(bc, item, &index, -1)) return NULL;
   return PyFloat_FromDouble(glp_get_obj_coef(LP, index+1));
 
@@ -231,7 +231,7 @@ static int Obj_ass_subscript(ObjObject *self,PyObject *item,PyObject *value) {
       (PyExc_TypeError, "objective function doesn't support item deletion");
     return -1;
   }
-  
+
   if (PySlice_Check(item)) {
     // Sliceness!  Again of zest!
     Py_ssize_t start, stop, step, subsize, i, valsize;
@@ -292,7 +292,7 @@ static int Obj_ass_subscript(ObjObject *self,PyObject *item,PyObject *value) {
 
     subsize = PyTuple_Size(item);
     if (subsize==-1) return -1;
-    
+
     // Repeated single number assignment.
     if (PyNumber_Check(value)) {
       if (extract_double(value, &val)) return -1;
@@ -324,7 +324,7 @@ static int Obj_ass_subscript(ObjObject *self,PyObject *item,PyObject *value) {
 	return -1;
       }
       Py_DECREF(subval);
-      
+
       if ((subitem = PyTuple_GET_ITEM(item, i))==NULL) {
 	Py_DECREF(value);
 	return -1;
@@ -370,7 +370,7 @@ static PyObject* Obj_getname(ObjObject *self, void *closure) {
   return PyString_FromString(name);
 }
 static int Obj_setname(ObjObject *self, PyObject *value, void *closure) {
-  char *name;
+  const char *name;
   if (value==NULL || value==Py_None) {
     glp_set_obj_name(LP, NULL);
     return 0;
@@ -411,7 +411,7 @@ static PyObject* Obj_getvalue(ObjObject *self, void *closure) {
   case 0: return PyFloat_FromDouble(glp_get_obj_val(LP));
   case 1: return PyFloat_FromDouble(glp_ipt_obj_val(LP));
   case 2: return PyFloat_FromDouble(glp_mip_obj_val(LP));
-  default: 
+  default:
     PyErr_SetString(PyExc_RuntimeError,
 		    "bad internal state for last solver identifier");
     return NULL;

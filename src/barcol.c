@@ -209,7 +209,7 @@ int BarCol_Index(BarColObject *self, PyObject *obj, int *index, int except){
     return 0;
   } else if (PyString_Check(obj)) {
     glp_create_index(LP); // No effect if already present.
-    char *name = PyString_AsString(obj);
+    const char *name = PyString_AsString(obj);
     if (name==NULL) return -1;
     int i = (BarCol_Rows(self) ? glp_find_row : glp_find_col)(LP,name);
     if (i==0) {
@@ -236,7 +236,7 @@ static int BarCol_contains(BarColObject *self, PyObject *item) {
 
 static PyObject* BarCol_subscript(BarColObject *self, PyObject *item) {
   Py_ssize_t size = BarCol_Size(self), i;
-  
+
   if (PyInt_Check(item) || PyString_Check(item)) {
     // They input a single number or string.
     int index = 0;
@@ -390,7 +390,7 @@ static int BarCol_ass_subscript(BarColObject *self, PyObject *item,
   } else {
     int size = BarCol_Size(self);
     //Py_ssize_t i;
-    
+
     // This is an actual value assignment.
     if (PyInt_Check(item)) {
       // They input a single number.

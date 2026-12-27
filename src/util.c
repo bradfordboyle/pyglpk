@@ -70,12 +70,12 @@ int util_extract_if(PyObject *ob, PyObject *barcol,
 	PyErr_SetString(PyExc_TypeError, "matrix values must be numbers");
 	break;
       }
-      
+
       index = PyInt_FromLong(curr_index);
       Py_INCREF(value);
     } else {
       // Something other than a single number, or a tuple.
-      PyErr_SetString(PyExc_TypeError, 
+      PyErr_SetString(PyExc_TypeError,
 		      "vector entries must be tuple or number");
       break;
     }
@@ -86,7 +86,7 @@ int util_extract_if(PyObject *ob, PyObject *barcol,
     value = fvalue;
     if (value == NULL) {
       Py_DECREF(index);
-      PyErr_SetString(PyExc_TypeError, 
+      PyErr_SetString(PyExc_TypeError,
 		      "vector values must be interpretable as floats");
       break;
     }
@@ -183,12 +183,12 @@ int util_extract_iif(PyObject *ob, PyObject*lpobj,
 	PyErr_SetString(PyExc_TypeError, "matrix values must be numbers");
 	break;
       }
-      
+
       index = Py_BuildValue("ii", curr_index1, curr_index2);
       Py_INCREF(value);
       // Done with the tuple code.
     } else {
-      PyErr_SetString(PyExc_TypeError, 
+      PyErr_SetString(PyExc_TypeError,
 		      "vector entries must be tuple or number");
       break;
     }
@@ -198,7 +198,7 @@ int util_extract_iif(PyObject *ob, PyObject*lpobj,
     value = fvalue;
     if (value == NULL) {
       Py_DECREF(index);
-      PyErr_SetString(PyExc_TypeError, 
+      PyErr_SetString(PyExc_TypeError,
 		      "matrix values must be interpretable as floats");
       break;
     }
