@@ -23,7 +23,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
     - name: instal glpk ${{ matrix.glpk }}
       run: |
-        curl -LO http://ftp.gnu.org/gnu/glpk/glpk-${{ matrix.glpk }}.tar.gz
+        curl -LO https://ftp.gnu.org/gnu/glpk/glpk-${{ matrix.glpk }}.tar.gz
         tar -xzf glpk-${{ matrix.glpk }}.tar.gz
         pushd glpk-${{ matrix.glpk }}
         ./configure
