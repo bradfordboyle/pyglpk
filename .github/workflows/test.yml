@@ -26,7 +26,7 @@ jobs:
         curl -LO https://ftp.gnu.org/gnu/glpk/glpk-${{ matrix.glpk }}.tar.gz
         tar -xzf glpk-${{ matrix.glpk }}.tar.gz
         pushd glpk-${{ matrix.glpk }}
-        ./configure
+        env CFLAGS=-std=gnu89 ./configure
         make -j $(nproc)
         sudo make install
         [[ $(uname) == Darwin ]] || sudo ldconfig
