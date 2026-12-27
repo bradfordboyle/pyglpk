@@ -73,7 +73,7 @@ struct param_getsets {
   unsigned char type:2, // 0 for bool, 1 for int, 2 for double.
     include_low:1,include_high:1,//Whether low, high admissble. Only for float.
     readonly:1;    // Whether to define only a getter.
-  double low,high; // Lowest and highest admissible value.  
+  double low,high; // Lowest and highest admissible value.
   char*doc;        // A documentation string.
 };
 

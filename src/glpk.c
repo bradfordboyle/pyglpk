@@ -56,11 +56,11 @@ distribution.";
 
 MOD_INIT(glpk) {
   PyObject *m;
-  
+
   MOD_DEF(m, "glpk", module___doc__, GLPKMethods)
-  
+
   if (m==NULL) return MOD_ERROR_VAL;
-  
+
   PyModule_AddStringConstant(m, "__version__", VERSION_NUMBER);
 
   Environment_InitType(m);
@@ -87,6 +87,6 @@ MOD_INIT(glpk) {
 #endif
 #endif
   }
-  
+
   return MOD_SUCCESS_VAL(m);
 }

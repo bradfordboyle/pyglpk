@@ -29,7 +29,7 @@ classifiers=[
     "Operating System :: MacOS :: MacOS X",
     "Topic :: Scientific/Engineering :: Mathematics",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    
+
 ]
 requires-python = ">=3"
 

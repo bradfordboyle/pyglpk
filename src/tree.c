@@ -461,7 +461,7 @@ static PyObject* Tree_getreason(TreeObject *self, void *closure) {
   case GLP_ISELECT: return PyString_FromString("select"); break;
   case GLP_IPREPRO: return PyString_FromString("prepro"); break;
   case GLP_IBRANCH: return PyString_FromString("branch"); break;
-  case GLP_IROWGEN: return PyString_FromString("rowgen"); break; 
+  case GLP_IROWGEN: return PyString_FromString("rowgen"); break;
   case GLP_IHEUR:   return PyString_FromString("heur");   break;
   case GLP_ICUTGEN: return PyString_FromString("cutgen"); break;
   case GLP_IBINGO:  return PyString_FromString("bingo");  break;

@@ -599,25 +599,25 @@ static PyObject* LPX_solver_integer(LPXObject *self, PyObject *args,
 		"cov_cuts", 	// int
 		"clq_cuts",		// int
 		"tol_int",		// double
-		"tol_obj", 		// double 
+		"tol_obj", 		// double
 		"mip_gap", 		// double
 		"tm_lim",  		// int
 		"out_frq", 		// int
 		"out_dly", 		// int
-		"callback", 	// void 
+		"callback", 	// void
 		//"cb_info", "cb_size",
 		"presolve", 	// int
 		"binarize", 	// int
 		NULL};
-	if (!PyArg_ParseTupleAndKeywords(args, keywds, 
+	if (!PyArg_ParseTupleAndKeywords(args, keywds,
 #if GLP_MAJOR_VERSION >=4 && GLP_MINOR_VERSION >= 57
 	"|iiiiiiiiiiiidddiiiOii",
 #else
 	"|iiiiiiiiiiidddiiiOii",
 #endif
 			kwlist,
-			&cp.msg_lev, 
-			&cp.br_tech, 
+			&cp.msg_lev,
+			&cp.br_tech,
 			&cp.bt_tech,
 			&cp.pp_tech,
 #if GLP_MAJOR_VERSION >= 4 && GLP_MINOR_VERSION >= 57
@@ -630,19 +630,19 @@ static PyObject* LPX_solver_integer(LPXObject *self, PyObject *args,
 			&cp.mir_cuts,
 			&cp.cov_cuts,
 			&cp.clq_cuts,
-			&cp.tol_int, 
-			&cp.tol_obj, 
+			&cp.tol_int,
+			&cp.tol_obj,
 			&cp.mip_gap,
 			&cp.tm_lim,
-			&cp.out_frq, 
-			&cp.out_dly, 
+			&cp.out_frq,
+			&cp.out_dly,
 			&callback,
 			&cp.presolve,
 			&cp.binarize)) {
 		return NULL;
 	}
 
-	// Convert on/off parameters. 
+	// Convert on/off parameters.
 #if GLP_MAJOR_VERSION >= 4 && GLP_MINOR_VERSION >= 57
 	cp.sr_heur = cp.sr_heur ? GLP_ON : GLP_OFF;
 #endif
